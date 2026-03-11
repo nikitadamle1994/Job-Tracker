@@ -51,3 +51,19 @@ export function validateProspect(data: Record<string, unknown>): { valid: boolea
 export function isTerminalStatus(status: string): boolean {
   return status === "Rejected" || status === "Withdrawn" || status === "Offer";
 }
+
+export function computeStatusCounts(
+  prospects: Array<{ status: string }>,
+  statuses: readonly string[],
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const status of statuses) {
+    counts[status] = 0;
+  }
+  for (const prospect of prospects) {
+    if (Object.prototype.hasOwnProperty.call(counts, prospect.status)) {
+      counts[prospect.status]++;
+    }
+  }
+  return counts;
+}
