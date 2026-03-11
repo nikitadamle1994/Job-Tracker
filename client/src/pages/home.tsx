@@ -178,6 +178,31 @@ export default function Home() {
         </div>
       </header>
 
+      <div className="border-b bg-card/30 shrink-0 overflow-x-auto">
+        <div className="flex items-center gap-1 px-4 sm:px-6 py-2 min-w-max">
+          {STATUSES.map((status) => {
+            const count = (groupedByStatus[status] || []).length;
+            const slug = status.replace(/\s+/g, "-").toLowerCase();
+            return (
+              <div
+                key={status}
+                className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 text-xs font-medium whitespace-nowrap"
+                data-testid={`stat-${slug}`}
+              >
+                <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${columnColors[status] || "bg-gray-400"}`} />
+                <span className="text-muted-foreground">{status}</span>
+                <span
+                  className="font-semibold text-foreground tabular-nums"
+                  data-testid={`stat-count-${slug}`}
+                >
+                  {isLoading ? "—" : count}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       <main className="flex-1 overflow-x-auto overflow-y-hidden">
         <div className="flex gap-3 p-4 h-full min-w-max">
           {STATUSES.map((status) => (
